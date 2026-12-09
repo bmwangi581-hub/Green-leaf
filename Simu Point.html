@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simu Point</title>
+<meta name="claude:search" content="Online phone shop catalog with brand filters, search, a shopping cart and ordering through a pre-filled WhatsApp message. Prices are in Kenya shillings and delivery and M-Pesa payment are highlighted. Looks like a clean mobile retailer storefront.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky shop bar, compact hero with trust points, filter row, product grid, slide-in cart. */
+:root{
+  --bg:#f2f4f8; --surface:#ffffff; --ink:#0e1726; --muted:#5b6678; --line:#dde2ea;
+  --accent:#1f4fff; --accent-ink:#ffffff; --deal:#e5531f; --ok:#12805c;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b111c; --surface:#131b2a; --ink:#eef2f8; --muted:#9aa6ba; --line:#243047;
+  --accent:#6f90ff; --accent-ink:#0b111c; --deal:#ff8a5c; --ok:#3ecf9b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b111c; --surface:#131b2a; --ink:#eef2f8; --muted:#9aa6ba; --line:#243047;
+  --accent:#6f90ff; --accent-ink:#0b111c; --deal:#ff8a5c; --ok:#3ecf9b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;margin-right:auto}
+.logo span{color:var(--accent)}
+.cartbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600}
+.cartbtn b{background:var(--accent);color:var(--accent-ink);border-radius:999px;min-width:22px;padding:0 7px;text-align:center;font-size:.8rem}
+.hero{padding-block:36px 20px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.03em;max-width:15ch}
+.hero p{color:var(--muted);max-width:52ch;margin:14px 0 0;font-size:1.05rem}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:24px}
+.trust div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.trust strong{display:block;font-family:var(--font-display);font-size:1rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:18px 8px}
+.tools input{flex:1 1 220px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding-block:12px 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.shot{aspect-ratio:4/3;display:grid;place-items:center;background:var(--tint)}
+.phone{width:56px;height:108px;border-radius:12px;background:var(--body);border:3px solid rgba(0,0,0,.35);box-shadow:0 10px 22px rgba(0,0,0,.25);position:relative}
+.phone::before{content:"";position:absolute;inset:5px;border-radius:7px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.08))}
+.phone::after{content:"";position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.55)}
+.info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.info h3{font-size:1.1rem}
+.spec{color:var(--muted);font-size:.85rem}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px;font-variant-numeric:tabular-nums}
+.price b{font-family:var(--font-display);font-size:1.3rem}
+.price s{color:var(--muted);font-size:.85rem}
+.tag{font-size:.72rem;font-weight:700;color:var(--deal);text-transform:uppercase;letter-spacing:.06em}
+.add{margin-top:8px;border:0;border-radius:10px;padding:10px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.how{background:var(--surface);border-block:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding-block:32px}
+.how h2{grid-column:1/-1;font-size:1.5rem}
+.how p{margin:4px 0 0;color:var(--muted)}
+footer{padding-block:28px;color:var(--muted);font-size:.85rem}
+footer code{background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:6px;user-select:all}
+.shade{position:fixed;inset:0;background:rgba(5,10,20,.5);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(100%,400px);background:var(--surface);z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.25);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 12px 16px;border-bottom:1px solid var(--line)}
+.drawer h2{font-size:1.2rem}
+.x{border:0;background:none;color:var(--ink);font-size:1.6rem;line-height:1}
+.lines{flex:1;overflow:auto;padding:8px 16px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;grid-column:1/-1}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.qty .rm{width:auto;padding:0 10px;margin-left:auto;font-size:.8rem}
+.foot{padding:14px max(16px,env(safe-area-inset-right,0px)) 16px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.foot input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+.total{display:flex;justify-content:space-between;font-weight:700;font-family:var(--font-display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.order{display:block;text-align:center;text-decoration:none;background:var(--ok);color:#fff;border-radius:10px;padding:12px;font-weight:700}
+.order[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.note{font-size:.8rem;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="logo">Simu<span>Point</span></div>
+  <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+</div></header>
+
+<main>
+<section class="wrap hero">
+  <h1>Original phones, delivered across Kenya.</h1>
+  <p>Brand-new Samsung, Tecno, Infinix, Xiaomi and iPhone handsets with a warranty. Pick your phone, send the order on WhatsApp and pay by M-Pesa on delivery.</p>
+  <div class="trust">
+    <div><strong>12-month warranty</strong>On every sealed handset</div>
+    <div><strong>Same-day Nairobi delivery</strong>Countrywide within 1 to 3 days</div>
+    <div><strong>Pay with M-Pesa</strong>Pay on delivery after you check it</div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Phones">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search phones, e.g. Galaxy" aria-label="Search phones">
+    <div class="chips" id="chips" role="group" aria-label="Filter by brand"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="how"><div class="wrap">
+  <h2>How to order</h2>
+  <div><strong>1. Add to cart</strong><p>Choose one or more phones and open your cart.</p></div>
+  <div><strong>2. Send on WhatsApp</strong><p>Your order list is filled in for you. Just press send.</p></div>
+  <div><strong>3. Pay on delivery</strong><p>We confirm stock, agree a delivery time, and you pay by M-Pesa or cash when it arrives.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Prices shown are sample listings in Kenya shillings (KES). WhatsApp orders go to <code id="waShow"></code>.
+</div></footer>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Your cart">
+  <header><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">&times;</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="foot">
+    <input id="name" placeholder="Your name" aria-label="Your name" autocomplete="name">
+    <input id="area" placeholder="Delivery area, e.g. Ruiru, Thika Road" aria-label="Delivery area">
+    <div class="total"><span>Total</span><span id="total">KES 0</span></div>
+    <a class="order" id="order" href="#" target="_blank" rel="noopener" aria-disabled="true">Order on WhatsApp</a>
+    <p class="note">Opens WhatsApp with your list ready to send. Nothing is charged until delivery.</p>
+  </div>
+</aside>
+
+<script>
+/* Edit these two lines: your WhatsApp number (country code, digits only) and shop name. */
+var WHATSAPP = "254700000000";
+var SHOP = "Simu Point";
+
+var PRODUCTS = [
+  {id:"a16",brand:"Samsung",name:"Galaxy A16",spec:"128GB · 4GB RAM · 5000mAh",price:24500,was:27000,body:"#2b3a67",tint:"#dfe6fb"},
+  {id:"s24",brand:"Samsung",name:"Galaxy S24",spec:"256GB · 8GB RAM · 50MP camera",price:98000,was:109000,body:"#3a3f4a",tint:"#e4e6eb"},
+  {id:"sp30",brand:"Tecno",name:"Spark 30",spec:"256GB · 8GB RAM · 5000mAh",price:19800,body:"#0f8a7a",tint:"#d6f1ec"},
+  {id:"cm40",brand:"Tecno",name:"Camon 40",spec:"256GB · 8GB RAM · 50MP selfie",price:31500,was:34000,body:"#7a4bd6",tint:"#e9defb"},
+  {id:"hot50",brand:"Infinix",name:"Hot 50",spec:"128GB · 4GB RAM · 90Hz screen",price:16900,body:"#e5531f",tint:"#fde3d8"},
+  {id:"nt50",brand:"Infinix",name:"Note 50",spec:"256GB · 8GB RAM · fast charging",price:28900,body:"#1d2a3a",tint:"#dde3ec"},
+  {id:"r14c",brand:"Xiaomi",name:"Redmi 14C",spec:"128GB · 4GB RAM · 6.88in display",price:17500,was:19000,body:"#2563eb",tint:"#dbe7ff"},
+  {id:"ip15",brand:"Apple",name:"iPhone 15",spec:"128GB · A16 chip · USB-C",price:118000,body:"#c9d3e0",tint:"#eef2f7"}
+];
+
+var cart = {}, brand = "All", term = "";
+try { var saved = JSON.parse(localStorage.getItem("simu-cart")||"{}"); if(saved && typeof saved==="object") cart = saved; } catch(e){}
+function save(){ try{ localStorage.setItem("simu-cart", JSON.stringify(cart)); }catch(e){} }
+function kes(n){ return "KES " + n.toLocaleString("en-KE"); }
+function $(id){ return document.getElementById(id); }
+function find(id){ return PRODUCTS.filter(function(p){return p.id===id})[0]; }
+
+$("waShow").textContent = "+" + WHATSAPP;
+
+var brands = ["All"].concat(PRODUCTS.map(function(p){return p.brand}).filter(function(b,i,a){return a.indexOf(b)===i}));
+$("chips").innerHTML = brands.map(function(b){
+  return '<button class="chip" data-b="'+b+'" aria-pressed="'+(b===brand)+'">'+b+'</button>';
+}).join("");
+$("chips").addEventListener("click", function(e){
+  var b = e.target.getAttribute("data-b"); if(!b) return;
+  brand = b;
+  [].forEach.call($("chips").children, function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-b")===brand); });
+  renderGrid();
+});
+$("q").addEventListener("input", function(e){ term = e.target.value.trim().toLowerCase(); renderGrid(); });
+
+function renderGrid(){
+  var list = PRODUCTS.filter(function(p){
+    return (brand==="All"||p.brand===brand) && (p.brand+" "+p.name).toLowerCase().indexOf(term)>-1;
+  });
+  $("grid").innerHTML = list.length ? list.map(function(p){
+    var off = p.was ? Math.round((1-p.price/p.was)*100) : 0;
+    return '<article class="card"><div class="shot" style="--tint:'+p.tint+';--body:'+p.body+'"><div class="phone"></div></div>'+
+      '<div class="info"><span class="brand">'+p.brand+'</span><h3>'+p.name+'</h3><span class="spec">'+p.spec+'</span>'+
+      (off?'<span class="tag">'+off+'% off</span>':'')+
+      '<div class="price"><b>'+kes(p.price)+'</b>'+(p.was?'<s>'+kes(p.was)+'</s>':'')+'</div>'+
+      '<button class="add" data-add="'+p.id+'">Add to cart</button></div></article>';
+  }).join("") : '<div class="empty">No phones match your search.</div>';
+}
+$("grid").addEventListener("click", function(e){
+  var id = e.target.getAttribute("data-add"); if(!id) return;
+  cart[id] = (cart[id]||0) + 1; save(); renderCart(); openCart();
+});
+
+function renderCart(){
+  var ids = Object.keys(cart).filter(function(id){return find(id) && cart[id]>0});
+  var n = 0, total = 0;
+  $("lines").innerHTML = ids.length ? ids.map(function(id){
+    var p = find(id), q = cart[id]; n += q; total += p.price*q;
+    return '<div class="line"><div><strong>'+p.brand+' '+p.name+'</strong><br><small>'+p.spec+'</small></div><b>'+kes(p.price*q)+'</b>'+
+      '<div class="qty"><button data-d="-1" data-id="'+id+'" aria-label="Fewer">&minus;</button><span>'+q+'</span><button data-d="1" data-id="'+id+'" aria-label="More">+</button><button class="rm" data-d="0" data-id="'+id+'">Remove</button></div></div>';
+  }).join("") : '<p class="note" style="padding:20px 0">Your cart is empty. Add a phone to start your order.</p>';
+  $("count").textContent = n;
+  $("total").textContent = kes(total);
+  var o = $("order");
+  if(!ids.length){ o.setAttribute("aria-disabled","true"); o.href="#"; return; }
+  o.removeAttribute("aria-disabled");
+  var msg = "Hello "+SHOP+", I would like to order:\n" + ids.map(function(id){
+    var p = find(id); return "- "+cart[id]+" x "+p.brand+" "+p.name+" ("+kes(p.price*cart[id])+")";
+  }).join("\n") + "\nTotal: " + kes(total);
+  var nm = $("name").value.trim(), ar = $("area").value.trim();
+  if(nm) msg += "\nName: " + nm;
+  if(ar) msg += "\nDelivery area: " + ar;
+  o.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+}
+$("lines").addEventListener("click", function(e){
+  var id = e.target.getAttribute("data-id"); if(!id) return;
+  var d = +e.target.getAttribute("data-d");
+  cart[id] = d===0 ? 0 : Math.max(0,(cart[id]||0)+d);
+  if(!cart[id]) delete cart[id];
+  save(); renderCart();
+});
+$("name").addEventListener("input", renderCart);
+$("area").addEventListener("input", renderCart);
+
+function openCart(){ $("drawer").hidden = false; $("shade").hidden = false; }
+function closeCart(){ $("drawer").hidden = true; $("shade").hidden = true; }
+$("openCart").addEventListener("click", openCart);
+$("closeCart").addEventListener("click", closeCart);
+$("shade").addEventListener("click", closeCart);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeCart(); });
+
+renderGrid(); renderCart();
+</script>
+
+</body></html>
