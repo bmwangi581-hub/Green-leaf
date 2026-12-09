@@ -2,8 +2,7 @@
 
 A simple online phone shop. Customers browse phones, add them to a cart and send their order on WhatsApp.
 
-**Live site:** https://YOUR-USERNAME.github.io/REPOSITORY-NAME/
-
+**Live site:** (https://bmwangi581-hub.github.io/Green-leaf/)
 ## Features
 
 - Phone catalog with prices in Kenya shillings (KES)
