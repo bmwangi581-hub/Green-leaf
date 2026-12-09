@@ -46,6 +46,7 @@ header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .phone{width:56px;height:108px;border-radius:12px;background:var(--body);border:3px solid rgba(0,0,0,.35);box-shadow:0 10px 22px rgba(0,0,0,.25);position:relative}
 .phone::before{content:"";position:absolute;inset:5px;border-radius:7px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.08))}
 .phone::after{content:"";position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.55)}
+.shot img{width:100%;height:100%;object-fit:contain}
 .info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .brand{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .info h3{font-size:1.1rem}
@@ -135,7 +136,14 @@ footer code{background:var(--surface);border:1px solid var(--line);padding:1px 6
 /* Edit these two lines: your WhatsApp number (country code, digits only) and shop name. */
 var WHATSAPP = "254700000000";
 var SHOP = "Simu Point";
-
+  {id:"a16",brand:"Samsung",name:"Galaxy A16",img:"photos/a16.jpg",spec:"128GB · 4GB RAM · 5000mAh",price:24500,was:27000,body:"#2b3a67",tint:"#dfe6fb"},
+  {id:"s24",brand:"Samsung",name:"Galaxy S24",img:"photos/s24.jpg",spec:"256GB · 8GB RAM · 50MP camera",price:98000,was:109000,body:"#3a3f4a",tint:"#e4e6eb"},
+  {id:"sp30",brand:"Tecno",name:"Spark 30",img:"photos/sp30.jpg",spec:"256GB · 8GB RAM · 5000mAh",price:19800,body:"#0f8a7a",tint:"#d6f1ec"},
+  {id:"cm40",brand:"Tecno",name:"Camon 40",img:"photos/cm40.jpg",spec:"256GB · 8GB RAM · 50MP selfie",price:31500,was:34000,body:"#7a4bd6",tint:"#e9defb"},
+  {id:"hot50",brand:"Infinix",name:"Hot 50",img:"photos/hot50.jpg",spec:"128GB · 4GB RAM · 90Hz screen",price:16900,body:"#e5531f",tint:"#fde3d8"},
+  {id:"nt50",brand:"Infinix",name:"Note 50",img:"photos/nt50.jpg",spec:"256GB · 8GB RAM · fast charging",price:28900,body:"#1d2a3a",tint:"#dde3ec"},
+  {id:"r14c",brand:"Xiaomi",name:"Redmi 14C",img:"photos/r14c.jpg",spec:"128GB · 4GB RAM · 6.88in display",price:17500,was:19000,body:"#2563eb",tint:"#dbe7ff"},
+  {id:"ip15",brand:"Apple",name:"iPhone 15",img:"photos/ip15.jpg",spec:"128GB · A16 chip · USB-C",price:118000,body:"#c9d3e0",tint:"#eef2f7"}
 var PRODUCTS = [
   {id:"a16",brand:"Samsung",name:"Galaxy A16",spec:"128GB · 4GB RAM · 5000mAh",price:24500,was:27000,body:"#2b3a67",tint:"#dfe6fb"},
   {id:"s24",brand:"Samsung",name:"Galaxy S24",spec:"256GB · 8GB RAM · 50MP camera",price:98000,was:109000,body:"#3a3f4a",tint:"#e4e6eb"},
@@ -165,7 +173,7 @@ $("chips").addEventListener("click", function(e){
   brand = b;
   [].forEach.call($("chips").children, function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-b")===brand); });
   renderGrid();
-});
+})
 $("q").addEventListener("input", function(e){ term = e.target.value.trim().toLowerCase(); renderGrid(); });
 
 function renderGrid(){
@@ -174,11 +182,7 @@ function renderGrid(){
   });
   $("grid").innerHTML = list.length ? list.map(function(p){
     var off = p.was ? Math.round((1-p.price/p.was)*100) : 0;
-    return '<article class="card"><div class="shot" style="--tint:'+p.tint+';--body:'+p.body+'"><div class="phone"></div></div>'+
-      '<div class="info"><span class="brand">'+p.brand+'</span><h3>'+p.name+'</h3><span class="spec">'+p.spec+'</span>'+
-      (off?'<span class="tag">'+off+'% off</span>':'')+
-      '<div class="price"><b>'+kes(p.price)+'</b>'+(p.was?'<s>'+kes(p.was)+'</s>':'')+'</div>'+
-      '<button class="add" data-add="'+p.id+'">Add to cart</button></div></article>';
+        return '<article class="card"><div class="shot" style="--tint:'+p.tint+';--body:'+p.body+'">'+(p.img?'<img src="'+p.img+'" alt="'+p.brand+' '+p.name+'">':'<div class="phone"></div>')+'</div>'+
   }).join("") : '<div class="empty">No phones match your search.</div>';
 }
 $("grid").addEventListener("click", function(e){
